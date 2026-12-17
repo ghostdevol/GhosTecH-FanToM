@@ -109,6 +109,12 @@
   .waiver .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
   .waiver button{flex:1;padding:15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:900;font-size:1rem;cursor:pointer}
   .waiver button.agree{background:var(--accent);color:#04120b;border-color:var(--accent)}
+
+  .legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .legal .card p{margin-bottom:12px}
+  .legal .card ul{padding-left:20px;color:var(--muted)}
+  .legal .card li{margin-bottom:8px}
+  .legal-links{text-align:center;padding-bottom:24px}.legal-links a{margin:0 10px}
 </style>
 </head>
 <body>
@@ -451,12 +457,75 @@ const CONFIG = {
   </div>
 </section>
 
+
+<section id="legal">
+  <div class="wrap">
+    <h2>Privacy, terms &amp; waiver.</h2>
+    <p class="sub">Plain and normal: what we collect, what you are buying, and the risk you accept
+    when you tune your own ECU. Questions: <a href="mailto:daniel.ghosttech@proton.me">daniel.ghosttech@proton.me</a></p>
+    <div class="legal">
+      <div class="card" id="privacy">
+        <h3>Privacy</h3>
+        <p>GhosTecH collects only what it takes to sell, license, and support FanToM:</p>
+        <ul>
+          <li>Your email address, when you contact us or buy.</li>
+          <li>Your VIN and FanToM machine code, to bond your license to your car and computer.</li>
+          <li>Your name and VIN on the SmartRoM waiver consent email.</li>
+          <li>Activation records (license, VIN, machine) so a copied key refuses on another computer.</li>
+        </ul>
+        <p>Payments run through the payment provider you choose (for example Cash App) under that
+        provider's own privacy policy — GhosTecH does not receive or store your card or bank details.
+        We do not sell your personal information. We use what you send only to issue and activate
+        your license, deliver your download, and support you. Email us to ask what we hold about
+        you or to have it deleted, subject to records we must keep for completed sales.</p>
+      </div>
+      <div class="card" id="terms">
+        <h3>Terms</h3>
+        <ul>
+          <li>FanToM is licensed, not sold. Your license is bonded to your VIN and your computer
+          and activates online; a copied key on another machine refuses.</li>
+          <li>Put your car back to stock and you still own your license — contact us to move it
+          to your next ride.</li>
+          <li>Tiers: Standard builds your own tunes with the 5-slot Slot Tune Patch included;
+          GhosTflameZ adds the set tune; SmartRoM includes everything.</li>
+          <li>After payment, email your VIN + machine code (and the SmartRoM waiver consent for
+          SmartRoM). Your download code and license key are issued to you by email.</li>
+          <li>You need a Windows computer, internet to activate, and an MDI 2 box or FTDI cable.</li>
+          <li>Do not copy, resell, share, patch out, or reuse a license, key, or download code.
+          Licenses used that way can be revoked.</li>
+          <li>FanToM is provided as-is. To the extent the law allows, GhosTecH is not liable for
+          damage to a vehicle, ECU, or other property from tuning, flashing, or misuse.</li>
+          <li>Something wrong with your order? Email us first and we will work it out with you.</li>
+        </ul>
+      </div>
+      <div class="card" id="waiver">
+        <h3>Waiver — read before you flash</h3>
+        <p>FanToM, GhosTflameZ, and SmartRoM modify ECU calibration. Performance tuning carries
+        real risk: engine or drivetrain damage, a vehicle that will not start, failed emissions
+        or inspection, and loss of factory warranty coverage.</p>
+        <ul>
+          <li>Use FanToM off-road / in competition where the law requires it. You are responsible
+          for compliance with emissions, safety, and traffic laws where you drive.</li>
+          <li>You assume the risk of modifying your ECU and accept responsibility for the result,
+          your vehicle's condition, and the parts and fuel you run.</li>
+          <li>Back up your stock ROM first. Keep your battery charged while flashing. If anything
+          looks wrong, stop and ask before you write.</li>
+          <li>SmartRoM buyers agree to this waiver by name and VIN before payment; that consent
+          email is kept with the order.</li>
+        </ul>
+        <p>Your car. Your ROM. Your tune. Your responsibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p class="stay">Tuned by GhosTecH — “stay in your lane.”</p>
     <p>GhosTecH FanToM · Nissan / Infiniti tuning, built different · <span data-contact></span></p>
     <p>Engineers / Owners: Daniel Ghostdevol Sielaff &amp; Mark Volkmuth</p>
   </div>
+    <p class="legal-links"><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#waiver">Waiver</a></p>
 </footer>
 
 <script>
