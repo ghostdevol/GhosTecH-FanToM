@@ -94,6 +94,21 @@
   .result b{color:var(--accent)}
   .badge{display:inline-block;background:var(--accent);color:#04120b;font-weight:900;border-radius:999px;padding:3px 12px;font-size:.82rem;margin:6px 0}
   .result p{color:var(--muted)}
+
+  .card-note{color:var(--muted);font-size:.85rem;text-align:center;margin-top:10px}
+  .waiver-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:1000;padding:18px}
+  .waiver-backdrop.open{display:flex}
+  .waiver{background:var(--panel);border:1px solid var(--accent);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:28px;color:var(--text)}
+  .waiver h2{font-size:1.7rem;margin-bottom:10px}
+  .waiver p{color:var(--muted);margin-bottom:14px}
+  .waiver label{display:block;font-weight:800;margin:16px 0 6px}
+  .waiver input[type=text]{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0a0f16;color:var(--text)}
+  .waiver .check{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:#c9d6e4}
+  .waiver .check input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+  .waiver .err{color:#ff8a8a;min-height:1.4em;font-weight:700}
+  .waiver .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .waiver button{flex:1;padding:15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:900;font-size:1rem;cursor:pointer}
+  .waiver button.agree{background:var(--accent);color:#04120b;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -125,6 +140,11 @@ const CONFIG = {
     standard:    "https://cash.app/$DanielSielaff4/199",   // <-- Cash App link, Standard
     ghostflamez: "https://cash.app/$DanielSielaff4/379",   // <-- Cash App link, GhosTflameZ
     smartrom:    "https://cash.app/$DanielSielaff4/549"    // <-- Cash App link, SmartRoM
+  },
+  CARD: {
+    standard:    "",   // <-- Card / Apple Pay payment link, Standard
+    ghostflamez: "",   // <-- Card / Apple Pay payment link, GhosTflameZ
+    smartrom:    ""    // <-- Card / Apple Pay payment link, SmartRoM
   },
   CONTACT_EMAIL: "daniel.ghosttech@proton.me"    // <-- email for VIN + machine code
 };
@@ -323,6 +343,8 @@ const CONFIG = {
           <li>FTDI cable driver hard-coded</li>
           <li>.ghostrom + automatic dump library</li>
           <li>Encrypted flash, definitions, keysets</li>
+          <li>Novice Mode + Stock N/A to Stage 3 Boosted presets, with required-parts checklists, octane readouts &amp; knock warnings</li>
+          <li>Multi-format: opens .ghostrom, .bin and other common ROM formats — auto-fixes checksums or repairs mismatches manually</li>
         </ul>
         <div data-buy="standard"></div>
       </div>
@@ -448,6 +470,8 @@ document.querySelectorAll("[data-buy]").forEach(el => {
   let html = "";
   if (CONFIG.PAYPAL[tier])  html += `<a class="buy paypal" href="${CONFIG.PAYPAL[tier]}" target="_blank" rel="noopener">Buy with PayPal</a>`;
   if (CONFIG.CASHAPP[tier]) html += `<a class="buy cashapp" href="${CONFIG.CASHAPP[tier]}" target="_blank" rel="noopener">Buy with Cash App</a>`;
+  if (CONFIG.CARD && CONFIG.CARD[tier]) html += `<a class="buy paypal" href="${CONFIG.CARD[tier]}" target="_blank" rel="noopener">Buy with Card / Apple Pay</a>`;
+  else html += `<p class="card-note">Card / Apple Pay checkout coming soon</p>`;
   if (!html) html = CONFIG.CONTACT_EMAIL
     ? `<a class="buy paypal" href="mailto:${CONFIG.CONTACT_EMAIL}?subject=FanToM%20${tier}%20license">Message to buy</a>`
     : `<span class="buy disabled">Message to buy</span>`;
@@ -475,6 +499,63 @@ input.addEventListener("input",()=>{
   out.innerHTML=hits.slice(0,12).map(r=>`<div class="result"><b>${esc(r[0])}</b> — ${esc(r[1])}<br><span class="badge">✓ Verified in pack · Auto-Detected · 5-Slot Ready</span><p>${esc(r[2])} · ${esc(r[3])} · Family, keyset + flash stub matched automatically. Checksum fix on save.</p></div>`).join("")
     +(hits.length>12?`<p class="check-note">+${hits.length-12} more — narrow it with a year, engine, or ROM ID.</p>`:"");
 });
+</script>
+
+<div class="waiver-backdrop" id="smartromWaiver" role="dialog" aria-modal="true" aria-labelledby="waiverTitle">
+  <div class="waiver">
+    <h2 id="waiverTitle">SmartRoM waiver</h2>
+    <p>Before payment: SmartRoM is a performance tune. By agreeing you confirm this vehicle is used
+    off-road / in competition where required, you assume the risk of modifying your ECU, and you are
+    responsible for your vehicle, its condition, and compliance with the laws where you drive it.</p>
+    <p>Your name + VIN are emailed to GhosTecH as your consent record with your order.
+    No consent email, no key.</p>
+    <label for="waiverName">Full name</label>
+    <input type="text" id="waiverName" autocomplete="name" placeholder="Your full name">
+    <label for="waiverVin">VIN</label>
+    <input type="text" id="waiverVin" autocomplete="off" maxlength="17" placeholder="17-character VIN" style="text-transform:uppercase">
+    <label class="check"><input type="checkbox" id="waiverCheck">
+      <span>I agree — off-road / assumption of risk. I understand SmartRoM modifies my ECU
+      calibration and I accept responsibility for the result.</span></label>
+    <p class="err" id="waiverErr"></p>
+    <div class="row">
+      <button type="button" id="waiverCancel">Cancel</button>
+      <button type="button" class="agree" id="waiverAgree">Agree &amp; Continue to Payment</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var backdrop=document.getElementById("smartromWaiver");
+  var payUrl="https://cash.app/$DanielSielaff4/549";
+  function openWaiver(url){ if(url) payUrl=url; backdrop.classList.add("open");
+    document.getElementById("waiverName").focus(); }
+  function closeWaiver(){ backdrop.classList.remove("open"); }
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("[data-smartrom-buy], [data-buy='smartrom'] a.buy");
+    if(!a) return;
+    e.preventDefault(); openWaiver(a.href);
+  });
+  document.getElementById("waiverCancel").addEventListener("click",closeWaiver);
+  backdrop.addEventListener("click",function(e){ if(e.target===backdrop) closeWaiver(); });
+  document.getElementById("waiverAgree").addEventListener("click",function(){
+    var name=document.getElementById("waiverName").value.trim();
+    var vin=document.getElementById("waiverVin").value.trim().toUpperCase();
+    var ok=document.getElementById("waiverCheck").checked;
+    var err=document.getElementById("waiverErr");
+    if(name.length<3){ err.textContent="Enter your full name."; return; }
+    if(!/^[A-HJ-NPR-Z0-9]{11,17}$/.test(vin)){ err.textContent="Enter a valid VIN (11–17 characters, no I/O/Q)."; return; }
+    if(!ok){ err.textContent="Check the off-road / assumption-of-risk box to continue."; return; }
+    err.textContent="";
+    var subject=encodeURIComponent("FanToM SmartRoM waiver consent — "+vin);
+    var body=encodeURIComponent(
+      "I agree to the FanToM SmartRoM off-road / assumption-of-risk waiver.\n\n"+
+      "Name: "+name+"\nVIN: "+vin+"\nTier: SmartRoM ($549)\nDate: "+new Date().toISOString()+"\n\n"+
+      "I understand SmartRoM modifies my ECU calibration and I accept responsibility for the result.");
+    window.open(payUrl,"_blank","noopener");
+    window.location.href="mailto:daniel.ghosttech@proton.me?subject="+subject+"&body="+body;
+    closeWaiver();
+  });
+})();
 </script>
 </body>
 </html>
