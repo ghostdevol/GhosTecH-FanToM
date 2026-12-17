@@ -116,6 +116,15 @@
   .legal .card ul{padding-left:20px;color:var(--muted)}
   .legal .card li{margin-bottom:8px}
   .legal-links{text-align:center;padding-bottom:24px}.legal-links a{margin:0 10px}
+
+  .keep-license{max-width:920px;margin:28px auto 0;padding:28px 30px;text-align:center;background:radial-gradient(680px 260px at 50% 0,rgba(55,224,160,.24),transparent 72%),linear-gradient(180deg,rgba(55,224,160,.13),rgba(255,176,46,.08)),var(--panel);border:2px solid var(--accent);border-radius:18px;box-shadow:0 18px 50px rgba(55,224,160,.18)}
+  .keep-license .eyebrow{color:var(--accent2);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;margin-bottom:8px}
+  .keep-license h2,.keep-license h3{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.12;margin-bottom:10px}
+  .keep-license h2 .ghost,.keep-license h3 .ghost{color:var(--accent)}
+  .keep-license p{color:#c9d6e4;font-size:1.08rem;max-width:800px;margin:0 auto}
+  .keep-license p b{color:var(--text)}
+  .keep-license.pricing{margin:0 0 28px;text-align:left}
+  .keep-license.pricing p{margin:0}
   .spoolz-header{display:block;width:100%;max-width:980px;height:auto;margin:0 auto 26px;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.55)}
 </style>
 </head>
@@ -182,6 +191,11 @@ const CONFIG = {
       <div class="stat"><b>5</b><span>slot tunes. Switch from the seat.</span></div>
       <div class="stat"><b>1</b><span>page for everything. Zero hunting.</span></div>
       <div class="stat"><b>0</b><span>cells edited one at a time. Ever.</span></div>
+    </div>
+    <div class="keep-license">
+      <div class="eyebrow">Your license stays yours</div>
+      <h2>Flash it back to stock. Sell the car.<br><span class="ghost">Keep your license.</span></h2>
+      <p>Get your next <b>Nissan / Infiniti</b> and your FanToM license moves with you — <b>you don't lose it and you don't buy it again.</b> Flash the old car back to stock, contact us, and we move your license to your new ride.</p>
     </div>
   </div>
 </header>
@@ -264,6 +278,10 @@ const CONFIG = {
       <div class="card"><h3>🔥 GhosTflameZ</h3>
         <p>The set tune with its name on it. Flames. Burble. Launch. 2-step.
         The mode everybody asks about.</p></div>
+      <div class="card"><h3>🔑 Your license moves with you</h3>
+        <p>Flash your car back to stock and sell it — you still own your license. Get your
+        next Nissan / Infiniti, contact us, and we move it to your new ride. You don't buy
+        FanToM again just because you changed cars.</p></div>
       <div class="card"><h3>🧠 SmartRoM</h3>
         <p>A real tune baked into the maps — timing, fuel, torque — with a brain watching
         the codes that kill tunes: fuel cuts, rail pressure, injectors, pump, MAF, MAP,
@@ -332,8 +350,11 @@ const CONFIG = {
     <p class="sub">One license. Your VIN. Your computer. Activated online, bonded to you —
     nobody copies it, nobody reuses it, nobody takes it.</p>
     <p class="sub"><strong>FOUNDERS LAUNCH — first 50 licenses: Standard $199 (regular $249).</strong> Real retail, launch discount — get in early, build the clips, own it before the price settles.</p>
-    <p class="sub"><strong>Put your car back to stock and you still own your license — use it on your next ride.</strong>
-    Your license is yours, not the car's leash.</p>
+    <div class="keep-license pricing">
+      <div class="eyebrow">Flash to stock · Sell the car · Keep your license</div>
+      <h3>Your next Nissan / Infiniti? <span class="ghost">Your license comes with you.</span></h3>
+      <p>Put your car back to stock before you sell it and <b>you still own your FanToM license</b>. Contact us when you get your next Nissan / Infiniti and we move it to the new ride — <b>no buying the license again.</b></p>
+    </div>
     <p class="sub"><strong>All the other makes of FanToM are coming soon.</strong></p>
     <div class="tiers">
 
@@ -438,10 +459,11 @@ const CONFIG = {
     <details><summary>Can I share or resell my license?</summary>
       <p>No. Bonded to your VIN and your computer, activated online. Another car or another
       computer, it refuses. Yours means yours.</p></details>
-    <details><summary>What about my stock tune?</summary>
-      <p>Dump it first — it auto-files into your library. Flash it back any time and the car
-      is stock again. <strong>Put it back to stock and you still own your license — use it on
-      your next ride.</strong></p></details>
+    <details><summary>What if I flash back to stock and sell my car?</summary>
+      <p>Dump your stock ROM first — it auto-files into your library. Flash it back any time
+      and the car is stock again. <strong>Sell that car, get your next Nissan / Infiniti, and
+      you still own your license.</strong> Contact us and we move it to your new ride — you
+      don't lose it and you don't buy FanToM again.</p></details>
     <details><summary>What about other makes?</summary>
       <p><strong>All the other makes of FanToM are coming soon.</strong> Nissan / Infiniti is
       first out the door — the rest are on the way.</p></details>
@@ -487,8 +509,8 @@ const CONFIG = {
         <ul>
           <li>FanToM is licensed, not sold. Your license is bonded to your VIN and your computer
           and activates online; a copied key on another machine refuses.</li>
-          <li>Put your car back to stock and you still own your license — contact us to move it
-          to your next ride.</li>
+          <li>Flash your car back to stock and sell it and you still own your license — contact
+          us to move it to your next Nissan / Infiniti. You do not buy the license again.</li>
           <li>Tiers: Standard builds your own tunes with the 5-slot Slot Tune Patch included;
           GhosTflameZ adds the set tune; SmartRoM includes everything.</li>
           <li>After payment, email your VIN + machine code (and the SmartRoM waiver consent for
