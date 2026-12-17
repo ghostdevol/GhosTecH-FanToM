@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GhosTecH FanToM — Your Car. Your ROM. Your Tune.</title>
+<meta name="description" content="FanToM. The best thing to happen to Nissan / Infiniti tuners since tuners. 3,794 definitions. Bulk editor. Slot tunes. GhosTflameZ. SmartRoM. Dump it. Tune it. Flash it.">
+<style>
+  :root{
+    --bg:#07090c; --panel:#0e1218; --panel2:#121924; --line:#1e2a3a;
+    --text:#e8eef5; --muted:#93a4b8; --accent:#37e0a0; --accent2:#ffb02e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:80px 0 48px;text-align:center;background:radial-gradient(800px 400px at 50% -80px,rgba(55,224,160,.22),transparent 70%)}
+  .brand{letter-spacing:.4em;color:var(--muted);font-size:.85rem;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(3.2rem,10vw,6.4rem);line-height:.98;margin:12px 0;letter-spacing:-.01em}
+  h1 .ghost{color:var(--accent)}
+  .kicker{font-size:clamp(1.3rem,3.6vw,2rem);font-weight:900;margin:8px auto 14px;max-width:860px;line-height:1.25}
+  .kicker .hot{color:var(--accent2)}
+  .tag{color:var(--muted);font-size:clamp(1.02rem,2.5vw,1.25rem);max-width:720px;margin:0 auto}
+  .tag b{color:var(--text)}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-block;padding:16px 34px;border-radius:999px;font-weight:900;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel2);font-size:1.05rem}
+  .btn.primary{background:var(--accent);color:#04120b;border-color:var(--accent)}
+  .btn:hover{filter:brightness(1.14)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:44px auto 0;max-width:920px}
+  .stat{background:rgba(14,18,24,.88);border:1px solid var(--line);border-radius:var(--radius);padding:18px 10px}
+  .stat b{display:block;font-size:1.8rem;color:var(--accent);line-height:1.1}
+  .stat span{color:var(--muted);font-size:.88rem}
+  section{padding:48px 0}
+  h2{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:10px;line-height:1.12;letter-spacing:-.01em}
+  h2 .ghost{color:var(--accent)} h2 .hot{color:var(--accent2)}
+  .sub{color:var(--muted);margin-bottom:28px;max-width:800px;font-size:1.08rem}
+  .pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .pain .card{border-color:rgba(255,90,90,.35)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin-bottom:8px;font-size:1.18rem}
+  .card p{color:var(--muted);font-size:.98rem}
+  .card .icon{font-size:1.7rem;display:block;margin-bottom:10px}
+  .bigline{text-align:center;font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:900;line-height:1.25;max-width:900px;margin:0 auto}
+  .bigline .ghost{color:var(--accent)} .bigline .hot{color:var(--accent2)}
+  .arsenal{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .arsenal .card{padding:20px}
+  .arsenal h3{color:var(--accent)}
+  .pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .pipe{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+  .pipe .n{color:var(--accent2);font-weight:900;letter-spacing:.18em;font-size:.78rem;text-transform:uppercase}
+  .pipe h3{font-size:1.9rem;margin:6px 0}
+  .pipe p{color:var(--muted);font-size:.96rem}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:stretch}
+  .tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+  .tier.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 50px rgba(55,224,160,.16)}
+  .tier .flag{align-self:flex-start;background:var(--accent);color:#04120b;font-weight:900;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+  .tier .name{font-size:1.6rem;font-weight:900}
+  .tier .who{color:var(--muted);font-size:.98rem;margin:6px 0 16px}
+  .price{font-size:2.2rem;font-weight:900;margin-bottom:4px}
+  .price-note{color:var(--muted);font-size:.85rem;margin-bottom:18px}
+  .tier ul{list-style:none;margin-bottom:24px;flex:1}
+  .tier li{padding:6px 0 6px 26px;position:relative;color:#c9d6e4}
+  .tier li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+  .buy{display:block;text-align:center;padding:15px;border-radius:10px;font-weight:900;text-decoration:none;margin-top:10px}
+  .buy.paypal{background:#0070ba;color:#fff}
+  .buy.cashapp{background:#00d632;color:#04140a}
+  .buy.disabled{background:#1a2431;color:var(--muted);pointer-events:none}
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step::before{counter-increment:step;content:counter(step);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#04120b;font-weight:900;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.95rem}
+  code{background:#0a0f16;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.92em}
+  .note{background:rgba(255,176,46,.08);border:1px solid rgba(255,176,46,.45);border-radius:var(--radius);padding:18px 22px;color:#f3d9ab}
+  .manifesto{background:radial-gradient(680px 300px at 50% 0,rgba(255,176,46,.15),transparent 70%),var(--panel);border:1px solid var(--line);border-radius:18px;padding:42px 30px;text-align:center}
+  .manifesto p{font-size:clamp(1.3rem,3.2vw,1.8rem);font-weight:900;line-height:1.4;max-width:880px;margin:0 auto}
+  .manifesto .small{font-size:1.02rem;font-weight:500;color:var(--muted);margin-top:16px}
+  .faq details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:800}
+  .faq p{color:var(--muted);margin-top:10px}
+  footer{padding:48px 0 60px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:20px}
+  .stay{color:var(--text);font-weight:900;font-size:1.3rem}
+  .commercial{margin:36px auto 0;max-width:920px}
+  .commercial video{width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--line);border-radius:18px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .commercial p{color:var(--muted);margin-top:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     DANIEL — EDIT THESE LINES ONLY, then re-upload this file.
+     1) Put your prices in PRICE (example: "$299").
+     2) Put your PayPal payment link in PAYPAL (one per tier,
+        or the same link for all three).
+     3) Put your Cash App link in CASHAPP (example:
+        "https://cash.app/$YourTag/299").
+     4) Put the email buyers send their VIN + machine code to
+        in CONTACT_EMAIL.
+     Leave any line empty ("") and that button hides itself.
+     ============================================================ -->
+<script>
+const CONFIG = {
+  PRICE: {
+    standard:    "",   // <-- Standard price
+    ghostflamez: "",   // <-- GhosTflameZ price
+    smartrom:    ""    // <-- SmartRoM price
+  },
+  PAYPAL: {
+    standard:    "",   // <-- PayPal link, Standard
+    ghostflamez: "",   // <-- PayPal link, GhosTflameZ
+    smartrom:    ""    // <-- PayPal link, SmartRoM
+  },
+  CASHAPP: {
+    standard:    "",   // <-- Cash App link, Standard
+    ghostflamez: "",   // <-- Cash App link, GhosTflameZ
+    smartrom:    ""    // <-- Cash App link, SmartRoM
+  },
+  CONTACT_EMAIL: ""    // <-- email for VIN + machine code
+};
+</script>
+
+<header>
+  <div class="wrap">
+    <div class="brand">GhosTecH</div>
+    <h1><span class="ghost">FanToM</span></h1>
+    <p class="kicker">The best thing to happen to tuners <span class="hot">since tuners.</span></p>
+    <p class="tag">Your car came with more in it than the factory left on the table.
+    Every other tuner sells you a locked box and a leash. <b>FanToM hands you the keys to
+    your own ECU</b> — dump it, unlock it, tune it, flash it. Your car. Your ROM. Your tune.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#tiers">Get FanToM</a>
+      <a class="btn" href="#arsenal">See the arsenal</a>
+    </div>
+    <div class="commercial">
+      <video controls playsinline preload="metadata" poster="fantom-commercial-poster.jpg">
+        <source src="fantom-commercial.mp4" type="video/mp4">
+      </video>
+      <p>SpooLz presents — GhosTecH FanToM. A new world in performance tuning.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3,794</b><span>definitions. Built in. Yours.</span></div>
+      <div class="stat"><b>5</b><span>slot tunes. Switch from the seat.</span></div>
+      <div class="stat"><b>1</b><span>page for everything. Zero hunting.</span></div>
+      <div class="stat"><b>0</b><span>cells edited one at a time. Ever.</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Tired of this?</h2>
+    <div class="pain">
+      <div class="card"><span class="icon">🔒</span><h3>Locked boxes</h3>
+        <p>Pay for a tuner, then beg it for permission to tune your own car.</p></div>
+      <div class="card"><span class="icon">🗺️</span><h3>Menus everywhere</h3>
+        <p>Seven places to dump, five places to write, and the one button you need is buried.</p></div>
+      <div class="card"><span class="icon">🐌</span><h3>One cell at a time</h3>
+        <p>Click. Type. Click. Type. A whole table, one miserable box at a time.</p></div>
+      <div class="card"><span class="icon">💸</span><h3>Cable ransom</h3>
+        <p>Proprietary hardware, proprietary prices, and your tune held hostage to both.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="bigline">FanToM ends all of it.<br>
+    <span class="ghost">Dump it. Unlock it. Tune it.</span> <span class="hot">Flash it.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="pipeline">
+      <div class="pipe"><div class="n">One</div><h3>DUMP</h3>
+        <p>Your ECU's own ROM, pulled and saved. Straight into your library, automatically.
+        Your stock file, always there.</p></div>
+      <div class="pipe"><div class="n">Two</div><h3>UNLOCK</h3>
+        <p>3,794 definitions already inside. Place your ROM — fuel, timing, torque, throttle,
+        revs, all of it opens up.</p></div>
+      <div class="pipe"><div class="n">Three</div><h3>TUNE</h3>
+        <p>Grab whole blocks of a table and move them together. Paste from a spreadsheet.
+        Undo with Ctrl+Z. At the speed you think.</p></div>
+      <div class="pipe"><div class="n">Four</div><h3>FLASH</h3>
+        <p>One page. Straight to the car. Then go drive what you built.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="arsenal">
+  <div class="wrap">
+    <h2>The whole arsenal. <span class="ghost">One program.</span></h2>
+    <p class="sub">Not a lite version. Not a demo. Not “pro features sold separately.”
+    This is what's in the box:</p>
+    <div class="arsenal">
+      <div class="card"><h3>3,794 definitions</h3>
+        <p>Built in, encrypted, bound to your ROM the second you place it. The definitions are
+        the key — and you're holding it.</p></div>
+      <div class="card"><h3>Bulk table editor</h3>
+        <p>Drag-select block, row, column, whole table. Set. Add. Scale. Step. Smooth.
+        Interpolate. Paste. Undo. Done.</p></div>
+      <div class="card"><h3>One options page</h3>
+        <p>Every choice, one page. One DUMP / WRITE place. Nothing scattered, nothing doubled,
+        nothing buried.</p></div>
+      <div class="card"><h3>Consult flash + dump, wired in</h3>
+        <p>The full sequences and stubs, encrypted, in the program — not sold back to you
+        piece by piece.</p></div>
+      <div class="card"><h3>Your hardware works</h3>
+        <p>MDI 2 box over USB or Wi-Fi — load your own MDI 2 driver. Standard FTDI cable,
+        driver hard-coded in. No cable ransom.</p></div>
+      <div class="card"><h3>.ghostrom + library</h3>
+        <p>Your tunes save as <code>.ghostrom</code>. Every dump auto-files into your library.
+        Your files. Your machine. Yours.</p></div>
+      <div class="card"><h3>Encrypted end to end</h3>
+        <p>Definitions, Consult logic, keysets — encrypted, decrypted in memory only.
+        Nothing plaintext sitting on your drive.</p></div>
+      <div class="card"><h3>Slot Tune Patch — included</h3>
+        <p>Five cruise-switchable tunes in one ROM. Street. Strip. Eco. Stock. Yours.
+        Switch from the driver's seat.</p></div>
+      <div class="card"><h3>🔥 GhosTflameZ</h3>
+        <p>The set tune with its name on it. Flames. Burble. Launch. 2-step.
+        The mode everybody asks about.</p></div>
+      <div class="card"><h3>🧠 SmartRoM</h3>
+        <p>A real tune baked into the maps — timing, fuel, torque — with a brain watching
+        the codes that kill tunes: fuel cuts, rail pressure, injectors, pump, MAF, MAP,
+        throttle, shift, solenoids, TCC, knock, misfire, overtemp. It doesn't just watch.
+        It protects.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="manifesto">
+      <p>We built this different. We don't just build different — we do things different.
+      We're just different altogether.</p>
+      <p class="small">Built by a tuner who got tired of locked boxes and one-cell editors —
+      so he built the tuner he actually wanted to use. Now it's yours.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tiers">
+  <div class="wrap">
+    <h2>Pick your weapon.</h2>
+    <p class="sub">One license. Your VIN. Your computer. Activated online, bonded to you —
+    nobody copies it, nobody reuses it, nobody takes it.</p>
+    <div class="tiers">
+
+      <div class="tier">
+        <div class="name">Standard</div>
+        <p class="who">The full tuner. You build the tunes. All of them.</p>
+        <div class="price" data-price="standard">—</div>
+        <div class="price-note">one-time, VIN-bonded</div>
+        <ul>
+          <li>Dump, edit, flash — the whole program</li>
+          <li>3,794 definitions built in</li>
+          <li>Bulk editor: paste, smooth, undo, all of it</li>
+          <li>Slot Tune Patch included — 5 switchable tunes</li>
+          <li>MDI 2 USB + Wi-Fi, your own driver loads in</li>
+          <li>FTDI cable driver hard-coded</li>
+          <li>.ghostrom + automatic dump library</li>
+          <li>Encrypted definitions, Consult logic, keysets</li>
+        </ul>
+        <div data-buy="standard"></div>
+      </div>
+
+      <div class="tier">
+        <div class="name">GhosTflameZ</div>
+        <p class="who">Everything in Standard — plus the tune everybody hears coming.</p>
+        <div class="price" data-price="ghostflamez">—</div>
+        <div class="price-note">one-time, VIN-bonded</div>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>GhosTflameZ set tune — flames &amp; burble</li>
+          <li>Launch + 2-step in the mode set</li>
+          <li>Street / Strip / Track / Drift modes</li>
+        </ul>
+        <div data-buy="ghostflamez"></div>
+      </div>
+
+      <div class="tier featured">
+        <div class="flag">Everything included</div>
+        <div class="name">SmartRoM</div>
+        <p class="who">The whole arsenal. Nothing held back. Nothing left to buy.</p>
+        <div class="price" data-price="smartrom">—</div>
+        <div class="price-note">one-time, VIN-bonded</div>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>GhosTflameZ set tune — included</li>
+          <li>SmartRoM — a real tune in the maps, not a stock ROM in a costume</li>
+          <li>DTC brain: fuel cut, MAF, shift, knock &amp; more</li>
+          <li>All Stock / GhosTflameZ / Street / Strip / Track / Drift</li>
+        </ul>
+        <div data-buy="smartrom"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Four steps. <span class="ghost">You're tuning.</span></h2>
+    <div class="steps">
+      <div class="step"><h3>Pay</h3>
+        <p>Pick your tier. PayPal or Cash App. Done.</p></div>
+      <div class="step"><h3>Open FanToM</h3>
+        <p>Your license screen shows your <strong>machine code</strong>. One Copy button.</p></div>
+      <div class="step"><h3>Send VIN + machine code</h3>
+        <p>Email both <span data-contact></span>. Your key gets bonded to your car and
+        your computer — and only yours.</p></div>
+      <div class="step"><h3>Paste your key</h3>
+        <p>Hit <strong>“Paste key from clipboard.”</strong> It activates online.
+        The car is yours. Go.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">Straight talk: your key works on your VIN and your
+    computer — a copied key on another machine refuses, and flashing re-checks the VIN at the car.
+    Dump your own car first, keep your stock dump safe. That's not a leash. That's your license
+    actually being yours.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you need? <span class="hot">Probably what you own.</span></h2>
+    <div class="pain">
+      <div class="card"><h3>A Windows PC</h3><p>Plus internet to activate. Same as the other tuners.</p></div>
+      <div class="card"><h3>MDI 2 or FTDI cable</h3><p>USB or Wi-Fi, your own MDI 2 driver loads right in.
+      No proprietary cable ransom.</p></div>
+      <div class="card"><h3>Your Nissan / Infiniti</h3><p>Dump your ROM. Definitions unlock it.
+      You tune it. You flash it. That's the game.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Questions? <span class="ghost">Straight answers.</span></h2>
+    <details><summary>Can I build my own tunes?</summary>
+      <p>That's the whole point. Standard is the full tuner — every definition, the bulk editor,
+      Slot Tune Patch included. GhosTflameZ and SmartRoM are built-for-you on top.</p></details>
+    <details><summary>Does SmartRoM include GhosTflameZ?</summary>
+      <p>Yes. Everything included means everything — Standard, GhosTflameZ, and SmartRoM.</p></details>
+    <details><summary>Can I share or resell my license?</summary>
+      <p>No. Bonded to your VIN and your computer, activated online. Another car or another
+      computer, it refuses. Yours means yours.</p></details>
+    <details><summary>What about my stock tune?</summary>
+      <p>Dump it first — it auto-files into your library. Flash it back any time and the car
+      is stock again.</p></details>
+    <details><summary>Internet at the car?</summary>
+      <p>Activation needs it, like every tuner. After that, your signed receipt carries you
+      between activations.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <p class="bigline">Your car. Your ROM. <span class="ghost">Your tune.</span></p>
+    <div class="cta-row">
+      <a class="btn primary" href="#tiers">Get FanToM</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="stay">Tuned by GhosTecH — “stay in your lane.”</p>
+    <p>GhosTecH FanToM · Nissan / Infiniti tuning, built different · <span data-contact></span></p>
+  </div>
+</footer>
+
+<script>
+// Fill prices, buy buttons and contact from CONFIG above.
+document.querySelectorAll("[data-price]").forEach(el => {
+  const v = CONFIG.PRICE[el.dataset.price];
+  el.textContent = v || "Message to buy";
+});
+document.querySelectorAll("[data-buy]").forEach(el => {
+  const tier = el.dataset.buy;
+  let html = "";
+  if (CONFIG.PAYPAL[tier])  html += `<a class="buy paypal" href="${CONFIG.PAYPAL[tier]}" target="_blank" rel="noopener">Buy with PayPal</a>`;
+  if (CONFIG.CASHAPP[tier]) html += `<a class="buy cashapp" href="${CONFIG.CASHAPP[tier]}" target="_blank" rel="noopener">Buy with Cash App</a>`;
+  if (!html) html = CONFIG.CONTACT_EMAIL
+    ? `<a class="buy paypal" href="mailto:${CONFIG.CONTACT_EMAIL}?subject=FanToM%20${tier}%20license">Message to buy</a>`
+    : `<span class="buy disabled">Message to buy</span>`;
+  el.innerHTML = html;
+});
+document.querySelectorAll("[data-contact]").forEach(el => {
+  el.innerHTML = CONFIG.CONTACT_EMAIL
+    ? `to <a href="mailto:${CONFIG.CONTACT_EMAIL}">${CONFIG.CONTACT_EMAIL}</a>`
+    : "";
+});
+</script>
+</body>
+</html>
