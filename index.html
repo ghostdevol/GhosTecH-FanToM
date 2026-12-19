@@ -128,7 +128,8 @@
   .keep-license.pricing{margin:0 0 28px;text-align:left}
   .keep-license.pricing p{margin:0}
   .spoolz-header{display:block;width:100%;max-width:980px;height:auto;margin:0 auto 26px;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.55)}
-  .shorts{margin:28px auto 0;max-width:400px}
+  .shorts-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,400px));gap:18px;justify-content:center;margin:28px auto 0;max-width:840px}
+  .shorts{margin:0 auto;width:100%;max-width:400px}
   .shorts iframe{width:100%;aspect-ratio:9/16;display:block;border:1px solid var(--line);border-radius:18px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   .shorts p{color:var(--muted);margin-top:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 </style>
@@ -193,9 +194,15 @@ const CONFIG = {
       </video>
       <p>SpooLz presents — GhosTecH FanToM. A new world in performance tuning.</p>
     </div>
+    <div class="shorts-row">
     <div class="shorts">
       <iframe src="https://www.youtube-nocookie.com/embed/VeRXXe5LyQk" title="GhosTecH FanToM — YouTube Short" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <p>See it run — <a href="https://youtube.com/shorts/VeRXXe5LyQk" target="_blank" rel="noopener">watch on YouTube</a></p>
+    </div>
+    <div class="shorts">
+      <iframe src="https://www.youtube-nocookie.com/embed/7iGM6izGPYg" title="GhosTecH FanToM — YouTube Short" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p>See it run — <a href="https://youtube.com/shorts/7iGM6izGPYg" target="_blank" rel="noopener">watch on YouTube</a></p>
+    </div>
     </div>
     <div class="stats">
       <div class="stat"><b>3,794</b><span>definitions. Built in. Yours.</span></div>
