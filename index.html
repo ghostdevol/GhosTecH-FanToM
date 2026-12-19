@@ -66,6 +66,8 @@
   .buy{display:block;text-align:center;padding:15px;border-radius:10px;font-weight:900;text-decoration:none;margin-top:10px}
   .buy.paypal{background:#0070ba;color:#fff}
   .buy.cashapp{background:#00d632;color:#04140a}
+  .buy.stripe{background:#635bff;color:#fff;border:0;width:100%;cursor:pointer;font:inherit}
+  .buy.stripe:disabled{opacity:.6;cursor:wait}
   .buy.disabled{background:#1a2431;color:var(--muted);pointer-events:none}
   .steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
   .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
@@ -158,10 +160,12 @@ const CONFIG = {
     ghostflamez: "https://cash.app/$DanielSielaff4/379",   // <-- Cash App link, GhosTflameZ
     smartrom:    "https://cash.app/$DanielSielaff4/549"    // <-- Cash App link, SmartRoM
   },
-  CARD: {
-    standard:    "",   // <-- Card / Apple Pay payment link, Standard
-    ghostflamez: "",   // <-- Card / Apple Pay payment link, GhosTflameZ
-    smartrom:    ""    // <-- Card / Apple Pay payment link, SmartRoM
+  STRIPE: {
+    // Publishable key ONLY — safe in a public page. The secret key
+    // lives in the Vercel server env var STRIPE_SECRET_KEY and
+    // never goes in this file.
+    publishableKey: "pk_live_51Una98Bc8PgbgDqmWNy09CxRBg1SCwjMwqJ2TmFolrbalcNo1driKHkiUzjArlww7O7FPsNmiAqExIDBVM3LKYEK00skhk32zG",
+    checkoutEndpoint: "https://ghostech-fantom-downloads.vercel.app/api/checkout"
   },
   CONTACT_EMAIL: "daniel.ghosttech@proton.me"    // <-- email for VIN + machine code
 };
@@ -414,7 +418,7 @@ const CONFIG = {
     <h2>Four steps. <span class="ghost">You're tuning.</span></h2>
     <div class="steps">
       <div class="step"><h3>Pay</h3>
-        <p>Pick your tier. PayPal or Cash App. Done.</p></div>
+        <p>Pick your tier. Card / Apple Pay or Cash App. Done.</p></div>
       <div class="step"><h3>Open FanToM</h3>
         <p>Your license screen shows your <strong>machine code</strong>. One Copy button.</p></div>
       <div class="step"><h3>Send VIN + machine code</h3>
@@ -559,10 +563,10 @@ document.querySelectorAll("[data-price]").forEach(el => {
 document.querySelectorAll("[data-buy]").forEach(el => {
   const tier = el.dataset.buy;
   let html = "";
+  if (CONFIG.STRIPE && CONFIG.STRIPE.publishableKey)
+    html += `<button type="button" class="buy stripe" data-stripe-tier="${tier}">Buy with Card / Apple Pay</button>`;
   if (CONFIG.PAYPAL[tier])  html += `<a class="buy paypal" href="${CONFIG.PAYPAL[tier]}" target="_blank" rel="noopener">Buy with PayPal</a>`;
   if (CONFIG.CASHAPP[tier]) html += `<a class="buy cashapp" href="${CONFIG.CASHAPP[tier]}" target="_blank" rel="noopener">Buy with Cash App</a>`;
-  if (CONFIG.CARD && CONFIG.CARD[tier]) html += `<a class="buy paypal" href="${CONFIG.CARD[tier]}" target="_blank" rel="noopener">Buy with Card / Apple Pay</a>`;
-  else html += `<p class="card-note">Card / Apple Pay checkout coming soon</p>`;
   if (!html) html = CONFIG.CONTACT_EMAIL
     ? `<a class="buy paypal" href="mailto:${CONFIG.CONTACT_EMAIL}?subject=FanToM%20${tier}%20license">Message to buy</a>`
     : `<span class="buy disabled">Message to buy</span>`;
@@ -573,6 +577,46 @@ document.querySelectorAll("[data-contact]").forEach(el => {
     ? `to <a href="mailto:${CONFIG.CONTACT_EMAIL}">${CONFIG.CONTACT_EMAIL}</a>`
     : "";
 });
+
+// Stripe Checkout: the button asks our server endpoint to create a
+// Checkout Session (secret key stays server-side), then redirects
+// to Stripe's hosted payment page.
+window.startStripeCheckout = async function(tier, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = "Opening secure checkout…"; }
+  try {
+    const r = await fetch(CONFIG.STRIPE.checkoutEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tier })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.url) throw new Error(data.error || "checkout unavailable");
+    window.location.href = data.url;
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.textContent = "Buy with Card / Apple Pay"; }
+    alert("Card checkout could not open (" + e.message + "). " +
+          "Cash App below works right now, or email " + CONFIG.CONTACT_EMAIL + ".");
+  }
+};
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-stripe-tier]");
+  if (!btn || btn.dataset.tier === "smartrom") return; // SmartRoM goes through the waiver first
+  if (btn.dataset.stripeTier === "smartrom") return;
+  window.startStripeCheckout(btn.dataset.stripeTier, btn);
+});
+
+// Back from a successful Stripe payment: tell the buyer the next step.
+if (new URLSearchParams(location.search).get("paid") === "stripe") {
+  const note = document.createElement("div");
+  note.className = "keep-license pricing";
+  note.innerHTML = "<div class=\"eyebrow\">Payment received</div>" +
+    "<h3>You're in. <span class=\"ghost\">Send your VIN + machine code.</span></h3>" +
+    "<p>Email both to <a href=\"mailto:" + CONFIG.CONTACT_EMAIL + "\">" +
+    CONFIG.CONTACT_EMAIL + "</a> and your download code and license key " +
+    "come back bonded to your car and your computer.</p>";
+  const tiers = document.getElementById("tiers");
+  if (tiers) tiers.prepend(note);
+}
 </script>
 
 <script>
@@ -618,13 +662,14 @@ input.addEventListener("input",()=>{
 (function(){
   var backdrop=document.getElementById("smartromWaiver");
   var payUrl="https://cash.app/$DanielSielaff4/549";
-  function openWaiver(url){ if(url) payUrl=url; backdrop.classList.add("open");
+  var payStripe=false;
+  function openWaiver(url,stripe){ payStripe=!!stripe; if(url) payUrl=url; backdrop.classList.add("open");
     document.getElementById("waiverName").focus(); }
   function closeWaiver(){ backdrop.classList.remove("open"); }
   document.addEventListener("click",function(e){
-    var a=e.target.closest("[data-smartrom-buy], [data-buy='smartrom'] a.buy");
+    var a=e.target.closest("[data-smartrom-buy], [data-buy='smartrom'] a.buy, [data-buy='smartrom'] [data-stripe-tier]");
     if(!a) return;
-    e.preventDefault(); openWaiver(a.href);
+    e.preventDefault(); openWaiver(a.href, a.hasAttribute("data-stripe-tier"));
   });
   document.getElementById("waiverCancel").addEventListener("click",closeWaiver);
   backdrop.addEventListener("click",function(e){ if(e.target===backdrop) closeWaiver(); });
@@ -642,9 +687,14 @@ input.addEventListener("input",()=>{
       "I agree to the FanToM SmartRoM off-road / assumption-of-risk waiver.\n\n"+
       "Name: "+name+"\nVIN: "+vin+"\nTier: SmartRoM ($549)\nDate: "+new Date().toISOString()+"\n\n"+
       "I understand SmartRoM modifies my ECU calibration and I accept responsibility for the result.");
-    window.open(payUrl,"_blank","noopener");
-    window.location.href="mailto:daniel.ghosttech@proton.me?subject="+subject+"&body="+body;
     closeWaiver();
+    if(payStripe && window.startStripeCheckout){
+      window.open("mailto:daniel.ghosttech@proton.me?subject="+subject+"&body="+body,"_self");
+      window.startStripeCheckout("smartrom",null);
+    } else {
+      window.open(payUrl,"_blank","noopener");
+      window.location.href="mailto:daniel.ghosttech@proton.me?subject="+subject+"&body="+body;
+    }
   });
 })();
 </script>
