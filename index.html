@@ -140,9 +140,9 @@
   @keyframes spinSlow{to{transform:rotate(360deg)}}
   .deal-banner{grid-column:1/-1;position:relative;overflow:hidden;border-radius:20px;padding:30px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:radial-gradient(520px 240px at 12% 0,rgba(255,176,46,.35),transparent 70%),radial-gradient(520px 260px at 92% 110%,rgba(55,224,160,.32),transparent 70%),linear-gradient(135deg,#1a1206,#0e1218 55%,#061a12);animation:dealGlow 2.6s ease-in-out infinite}
   .deal-banner::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:dealShine 3.2s ease-in-out infinite;pointer-events:none}
-  .deal-banner .prof-wrap{flex:0 0 auto;position:relative;margin:0;width:212px;animation:profBob 3s ease-in-out infinite}
-  .deal-banner .prof-img{display:block;width:212px;height:265px;object-fit:cover;object-position:center top;border-radius:18px;border:2px solid #7cc4ff;box-shadow:0 0 0 2px rgba(255,176,46,.75),0 0 38px rgba(55,160,255,.55),0 18px 42px rgba(0,0,0,.7)}
-  .deal-banner .prof-wrap figcaption{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;background:rgba(3,10,20,.88);border:1px solid #ffb02e;border-radius:12px;padding:8px 6px;font-weight:1000;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;line-height:1.25;color:#fff}
+  .deal-banner .prof-wrap{flex:0 1 auto;position:relative;margin:0;width:min(440px,92vw);animation:profBob 3s ease-in-out infinite}
+  .deal-banner .prof-img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:18px;border:2px solid #7cc4ff;box-shadow:0 0 0 2px rgba(255,176,46,.75),0 0 38px rgba(55,160,255,.55),0 18px 42px rgba(0,0,0,.7)}
+  .deal-banner .prof-wrap figcaption{font-size:1.05rem !important;position:absolute;left:10px;right:10px;bottom:10px;text-align:center;background:rgba(3,10,20,.88);border:1px solid #ffb02e;border-radius:12px;padding:8px 6px;font-weight:1000;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;line-height:1.25;color:#fff}
   .deal-banner .prof-wrap figcaption span{color:#ffb02e}
   .prof-handout{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .prof-handout span{background:rgba(255,176,46,.16);border:1px solid #ffb02e;color:#ffe2ae;border-radius:999px;padding:6px 12px;font-weight:900;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
@@ -281,6 +281,26 @@ const CONFIG = {
     </div>
   </div>
 </header>
+<section id="professor-deal">
+  <div class="wrap">
+      <div class="deal-banner">
+        <figure class="prof-wrap">
+          <img class="prof-img" src="professor-compressor.jpg" alt="Professor Compressor — turbo-headed, suited up, handing out the FanToM promo Preset 5-Packs" width="900" height="1125" loading="lazy">
+          <figcaption>Professor Compressor<br><span>handing out the promo 5-packs</span></figcaption>
+        </figure>
+        <div class="deal-copy">
+          <span class="deal-eyebrow">FanToM Going Live Deal · Professor Compressor Promo</span>
+          <div class="deal-title">Preset 5-Packs<br><span class="hot">Five tunes.</span> <span class="ghost">One license.</span></div>
+          <p class="deal-sub">Pick your performance road — N/A Bolt-Ons, N/A Internals, or Boosted — and get all five tuned tiers for your ECU family. Real tiers, real timing, parts named. Flash the tier your build earned.</p>
+          <p class="prof-quote"><span>Professor Compressor</span> is handing out the promo 5-packs: “Born a turbo monster, with a suite — five tunes, one license, $175. Pick your road. I got you.”</p>
+          <p style="margin-top:18px"><a class="btn primary" href="#tiers" style="font-size:1.15rem;padding:16px 28px">Grab your 5-pack — $175</a></p>
+          <div class="prof-handout"><span>N/A Bolt-Ons 5-Pack</span><span>N/A Internals 5-Pack</span><span>Boosted 5-Pack</span></div>
+        </div>
+        <div class="deal-price"><b>$175</b><span>per 5-pack license</span></div>
+      </div>
+  </div>
+</section>
+
 
 <section>
   <div class="wrap">
@@ -532,20 +552,6 @@ const CONFIG = {
         <div data-buy="smartrom"></div>
       </div>
 
-      <div class="deal-banner">
-        <figure class="prof-wrap">
-          <img class="prof-img" src="professor-compressor.jpg" alt="Professor Compressor — turbo-headed, suited up, handing out the FanToM promo Preset 5-Packs" width="900" height="1125" loading="lazy">
-          <figcaption>Professor Compressor<br><span>handing out the promo 5-packs</span></figcaption>
-        </figure>
-        <div class="deal-copy">
-          <span class="deal-eyebrow">FanToM Going Live Deal · Professor Compressor Promo</span>
-          <div class="deal-title">Preset 5-Packs<br><span class="hot">Five tunes.</span> <span class="ghost">One license.</span></div>
-          <p class="deal-sub">Pick your performance road — N/A Bolt-Ons, N/A Internals, or Boosted — and get all five tuned tiers for your ECU family. Real tiers, real timing, parts named. Flash the tier your build earned.</p>
-          <p class="prof-quote"><span>Professor Compressor</span> is handing out the promo 5-packs: “Born a turbo monster, with a suite — five tunes, one license, $175. Pick your road. I got you.”</p>
-          <div class="prof-handout"><span>N/A Bolt-Ons 5-Pack</span><span>N/A Internals 5-Pack</span><span>Boosted 5-Pack</span></div>
-        </div>
-        <div class="deal-price"><b>$175</b><span>per 5-pack license</span></div>
-      </div>
       <div class="tier deal">
         <div class="name">Preset 5-Pack · N/A Bolt-Ons</div>
         <p class="who">Five tuned tiers for your bolt-on build. Pick your parts level, flash, done.</p>
