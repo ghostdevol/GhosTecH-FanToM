@@ -364,7 +364,7 @@ const CONFIG = {
         <p>A real tune baked into the maps — timing, fuel, torque. <b>How baked-in and live-adaptive are both true:</b> the calibration baked into your ROM's maps is a recalibration of the factory knock-control and fuel-trim logic itself — knock target held a hair before onset (0.85V ±0.04V), timing advancing as the margin closes and retarding fast the instant knock rises, never advancing into an ECU protection pull, learned per 400-rpm band, fuel trim bounded −2%/+4%. The adaptation is your ECU's own closed-loop corrections, recalibrated to run at the edge safely — not an external box, not a frozen guess. With a brain watching
         the codes that kill tunes: fuel cuts, rail pressure, injectors, pump, MAF, MAP,
         throttle, shift, solenoids, TCC, knock, misfire, overtemp. It doesn't just watch.
-        It protects. <b>Active failsafe:</b> when a critical fault hits — rail pressure sag, fuel cut, injector, MAF/MAP, throttle, knock, misfire or overtemp — it pulls timing, cuts boost/throttle and drops into a safe limp map <b>before</b> damage happens. Canned tunes bump timing, lean the fuel and delete the code so the light stays off. SmartRoM watches the fault and protects the motor.</p></div>
+        It protects. <b>Active failsafe:</b> when a critical fault hits — rail pressure sag, fuel cut, injector, MAF/MAP, throttle, knock, misfire or overtemp — it pulls timing, cuts boost/throttle and drops into a safe limp map <b>before</b> damage happens. Canned tunes bump timing, lean the fuel and delete the code so the light stays off. SmartRoM watches the fault and protects the motor. <b>More than anti-detonation:</b> SmartRoM reads intake pressure, MAF airflow and compression/load live and walks timing to <b>max performance and max torque</b> — right up to the edge, never over it, so the motor makes everything it has without exploding. It grades the octane in the tank and <b>auto-adjusts for the fuel you're actually running</b>. Bolt on parts or build the internals — <b>it auto-adjusts the tune to the new setup by itself</b>. Cruising at steady RPM on the highway it drops into <b>full eco</b> and sips fuel — until you stab the throttle to <b>75% or past</b>, then it's all performance, instantly. That's why it's different. That's why it's badass.</p></div>
     </div>
   </div>
 </section>
@@ -403,13 +403,13 @@ const CONFIG = {
         <div class="card"><h3>GhostLaunch</h3>
           <p>2-step that doesn't bounce and pray. It picks the exact launch RPM live, holds the
           needle dead still, unlocks the converter a split second before release, and leaves on
-          torque. Not luck. Torque.</p></div>
+          torque. Not luck. Torque. <b>GhostLaunch does more than hold RPM:</b> it automatically <b>unlocks and locks the torque converter</b>, so you can run the 2-step launch with an <b>automatic transmission in gear</b> — converter unlocked to hold the 2-step without fighting the driveline, locked back in as you release and leave on torque.</p></div>
         <div class="card"><h3>GhosTecH SmartRoM</h3>
           <p>The tune that tunes itself. The calibration baked into the maps recalibrates the factory
           knock-control and fuel-trim logic — knock target a hair before onset, timing and fuel
           adapting live through the ECU's own closed-loop corrections, learned per rpm band.
           Reads knock live, pushes timing, fuel, and GhostLaunch to that edge, every drive, every
-          condition. Stock N/A to 25 psi boosted. No dyno. No frozen guess from somebody else's car.</p></div>
+          condition. Stock N/A to 25 psi boosted. No dyno. No frozen guess from somebody else's car. <b>More than anti-detonation:</b> SmartRoM reads intake pressure, MAF airflow and compression/load live and walks timing to <b>max performance and max torque</b> — right up to the edge, never over it, so the motor makes everything it has without exploding. It grades the octane in the tank and <b>auto-adjusts for the fuel you're actually running</b>. Bolt on parts or build the internals — <b>it auto-adjusts the tune to the new setup by itself</b>. Cruising at steady RPM on the highway it drops into <b>full eco</b> and sips fuel — until you stab the throttle to <b>75% or past</b>, then it's all performance, instantly. That's why it's different. That's why it's badass.</p></div>
         <div class="card"><h3>Full access, no stripped editor</h3>
           <p>GhosTflameZ flames and burble on lift. Full manual editing. Encrypted flash.
           VIN-bonded license. Never charge you to use a stripped-down editor, to charge more
@@ -524,6 +524,8 @@ const CONFIG = {
           <li>Everything in Standard, 5 slots included</li>
           <li>GhosTflameZ set tune — included</li>
           <li>SmartRoM — a real tune baked into the maps that recalibrates factory knock-control + fuel-trim logic to adapt live at the knock edge, not a stock ROM in a costume</li>
+          <li>Reads intake pressure, MAF and compression/load live — timing walked to max performance and max torque at the edge, auto-adjusts for the octane in the tank and for performance parts you add, internal or external; full eco at steady highway RPM until throttle hits 75%</li>
+          <li>GhostLaunch automatically unlocks/locks the torque converter — 2-step launch with an automatic in gear</li>
           <li>DTC brain + active failsafe: rail pressure, fuel cut, injectors, MAF/MAP, throttle, knock, misfire, overtemp — pulls timing, cuts boost/throttle, drops to a safe limp map before damage</li>
           <li>All Stock / GhosTflameZ / Street / Strip / Track / Drift</li>
         </ul>
