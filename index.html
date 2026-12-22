@@ -85,7 +85,6 @@
   footer{padding:48px 0 60px;text-align:center;color:var(--muted);border-top:1px solid var(--line);margin-top:20px}
   .stay{color:var(--text);font-weight:900;font-size:1.3rem}
   .commercial{margin:36px auto 0;max-width:920px}
-  .commercial video{width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--line);border-radius:18px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   .commercial p{color:var(--muted);margin-top:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 
   .checker{background:var(--panel);border:1px solid var(--accent);border-radius:18px;padding:30px;box-shadow:0 18px 50px rgba(55,224,160,.12)}
@@ -130,7 +129,6 @@
   .spoolz-header{display:block;width:100%;max-width:980px;height:auto;margin:0 auto 26px;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.55)}
   .shorts-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,400px));gap:18px;justify-content:center;margin:28px auto 0;max-width:840px}
   .shorts{margin:0 auto;width:100%;max-width:400px}
-  .shorts iframe{width:100%;aspect-ratio:9/16;display:block;border:1px solid var(--line);border-radius:18px;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
   .shorts p{color:var(--muted);margin-top:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
 
   /* GOING LIVE preset deal */
@@ -179,6 +177,42 @@
   .proof-cards .card h3{color:var(--accent)}
   .proof .closer{margin-top:24px;font-size:1.15rem;font-weight:900;text-align:center}
   @media(max-width:640px){.proof-photos{grid-template-columns:1fr}.proof{padding:30px 20px}}
+
+  /* COMPACT PAGE — Daniel 2026-12-21: fit as a page, not a book */
+  header{padding:28px 0 18px}
+  .spoolz-header{max-height:300px;width:100%;object-fit:cover}
+  h1{font-size:clamp(2.6rem,7vw,4.2rem);margin:6px 0}
+  .kicker{font-size:clamp(1.1rem,3vw,1.5rem);margin:4px auto 8px}
+  .tag{font-size:1rem}
+  .btn{padding:11px 22px;font-size:.98rem}
+  .stats{gap:8px;margin:18px auto 0}
+  .stat{padding:10px 6px}.stat b{font-size:1.35rem}
+  section{padding:20px 0}
+  h2{font-size:clamp(1.45rem,3.6vw,2.1rem);margin-bottom:6px}
+  .sub{margin-bottom:14px;font-size:.98rem}
+  .card,.arsenal .card,.step{padding:13px}
+  .card h3{font-size:1.02rem;margin-bottom:4px}
+  .card p,.step p{font-size:.9rem;line-height:1.45}
+  .card .icon{font-size:1.25rem;margin-bottom:4px}
+  .bigline{font-size:clamp(1.25rem,3.4vw,1.8rem)}
+  .pipe{padding:15px}.pipe h3{font-size:1.35rem;margin:3px 0}
+  .tier{padding:16px}.tier .name{font-size:1.25rem}.price{font-size:1.7rem}
+  .tier .who{margin:4px 0 8px}.price-note{margin-bottom:10px}
+  .buy{padding:11px}
+  .manifesto{padding:22px 18px}.manifesto p{font-size:clamp(1.05rem,2.6vw,1.35rem)}
+  .prof-img{max-height:340px;width:auto;object-fit:contain}
+  .deal-banner{gap:16px}
+  /* BADASS NEON / ANODIZED BULLETS */
+  ul{list-style:none}
+  li{position:relative;padding-left:26px}
+  li::before{content:"▸";position:absolute;left:2px;font-weight:900;
+    background:linear-gradient(180deg,#7CFCFF,#00E5FF 35%,#2979FF 60%,#B388FF);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 12px rgba(0,229,255,.55)}
+  .tier li{font-weight:700;letter-spacing:.01em;
+    background:linear-gradient(90deg,#E8FBFF,#9BE7FF 45%,#C4B5FD);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .tier li b,.tier li strong{color:#FFE082;-webkit-text-fill-color:#FFE082}
 </style>
 </head>
 <body>
@@ -244,30 +278,6 @@ const CONFIG = {
       <a class="btn primary" href="#tiers">Get FanToM</a>
       <a class="btn" href="#arsenal">See the arsenal</a>
       <a class="btn" href="https://ghostech-fantom-downloads.vercel.app/">Download page · ROM table search</a>
-    </div>
-    <div class="commercial">
-      <video controls playsinline preload="metadata" poster="fantom-commercial-v2.1-poster.jpg">
-        <source src="fantom-commercial-v2.1.mp4" type="video/mp4">
-      </video>
-      <p>SpooLz presents — GhosTecH FanToM. A new world in performance tuning.</p>
-    </div>
-    <div class="shorts-row">
-    <div class="shorts">
-      <iframe src="https://www.youtube-nocookie.com/embed/VeRXXe5LyQk" title="GhosTecH FanToM — YouTube Short" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <p>See it run — <a href="https://youtube.com/shorts/VeRXXe5LyQk" target="_blank" rel="noopener">watch on YouTube</a></p>
-    </div>
-    <div class="shorts">
-      <iframe src="https://www.youtube-nocookie.com/embed/7iGM6izGPYg" title="Developing 2-step and launch definition — GhosTecH FanToM" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <p>Developing 2-step and launch definition — <a href="https://youtube.com/shorts/7iGM6izGPYg" target="_blank" rel="noopener">watch on YouTube</a></p>
-    </div>
-    <div class="shorts">
-      <iframe src="https://www.youtube-nocookie.com/embed/x_BpIrnqUY0" title="GhosTecH FanToM — YouTube Short" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <p>See it run — <a href="https://youtube.com/shorts/x_BpIrnqUY0" target="_blank" rel="noopener">watch on YouTube</a></p>
-    </div>
-    <div class="shorts">
-      <iframe src="https://www.youtube-nocookie.com/embed/V-xNhOU9o9c" title="GhosTecH FanToM — YouTube Short" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <p>See it run — <a href="https://youtube.com/shorts/V-xNhOU9o9c" target="_blank" rel="noopener">watch on YouTube</a></p>
-    </div>
     </div>
     <div class="stats">
       <div class="stat"><b>2,413</b><span>ROM IDs — 185,811 GhosTmaPz tune tables. Yours.</span></div>
