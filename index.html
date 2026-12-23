@@ -769,92 +769,12 @@ const CONFIG = {
   <div style="display:inline-block;background:#ffb02e;color:#1a0e00;font-weight:1000;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;border-radius:999px;padding:6px 16px;margin-bottom:12px">FanToM Nissan/Infiniti Launch Giveaway</div>
   <h2 style="margin:0 0 8px;font-size:2.2rem;font-weight:1000">5 FREE FanToM NISSAN/INFINITI LICENSES</h2>
   <p style="margin:0 auto 6px;max-width:640px;color:#b9c7d6">New launch: <b>5 licenses, 5 separate winners — one license per person.</b> One entry per person — one per email and one per phone number. Each of the 5 winners gets one FanToM Nissan/Infiniti Standard license bonded to their car and computer — same license everybody else pays for. <b>Standard tier = FULL EDITOR, no editing restrictions.</b></p>
-  <p id="gw-countdown" style="font-weight:900;color:#ffb02e;margin:10px 0 2px"></p>
-  <p id="gw-entries" style="color:#8fa3b8;margin:0 0 18px"></p>
-  <form id="gw-form" style="display:grid;gap:12px;max-width:520px;margin:0 auto;text-align:left">
-    <label>Your name
-      <input name="name" required maxlength="120" autocomplete="name" placeholder="First Last"
-        style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
-    <label>Email
-      <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@email.com"
-        style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
-    <label>Phone number
-      <input name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="(555) 555-5555"
-        style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
-    <label>Your car
-      <input name="car" required maxlength="120" placeholder="2006 Infiniti G35x"
-        style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
-    <label>ROM ID if you know it (optional)
-      <input name="rom" maxlength="32" placeholder="CM32C"
-        style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
-    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
-      style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <button type="submit"
-      style="padding:16px;border-radius:999px;border:0;background:#ffb02e;color:#1a0e00;font-weight:1000;font-size:1.05rem;cursor:pointer">ENTER TO WIN</button>
-  </form>
-  <p id="gw-msg" style="font-weight:800;margin:14px 0 0"></p>
-  <div id="gw-winners" style="margin-top:18px"></div>
+  <p style="margin:18px auto 6px"><a href="https://ghostech-fantom-downloads.vercel.app/#giveaway" aria-label="Enter the Professor Compressor giveaway on the FanToM download page"><img src="professor-giveaway-card.jpg" alt="Professor Compressor — 5 FREE FanToM Nissan/Infiniti licenses, 5 separate winners, one license per person. Tap to enter." width="1080" height="1350" loading="lazy" style="display:block;width:min(260px,80vw);max-width:100%;height:auto;object-fit:contain;margin:0 auto;border-radius:14px"></a></p>
+  <p style="margin:14px 0 4px"><a href="https://ghostech-fantom-downloads.vercel.app/#giveaway" style="display:inline-block;background:#ffb02e;color:#1a0e00;font-weight:1000;font-size:1.15rem;padding:14px 28px;border-radius:999px;text-decoration:none">🎟️ ENTER THE GIVEAWAY — 5 FREE LICENSES</a></p>
+  <p style="color:#8fa3b8;margin:8px auto 0">Signup lives on the FanToM download page — tap the card. Enter by Dec 29, 11:59 PM CST.</p>
   <p style="color:#8fa3b8;font-size:.9rem;margin:16px auto 0;max-width:640px">Winners are drawn by GhostTech and emailed a claim code. Claim needs your VIN and the machine code from the FanToM Nissan/Infiniti license screen. License bonds to that car + computer, same as a paid license.</p>
 </section>
-<script>
-(function () {
-  var API = "https://fantom-application.karmastudiosbeatz.workers.dev";
-  var cd = document.getElementById("gw-countdown");
-  var en = document.getElementById("gw-entries");
-  var msg = document.getElementById("gw-msg");
-  var form = document.getElementById("gw-form");
-  var closesAt = null, timer = null;
-  function tick() {
-    if (!closesAt) { cd.textContent = ""; return; }
-    var ms = Date.parse(closesAt) - Date.now();
-    if (ms <= 0) { cd.textContent = "Entries closed."; clearInterval(timer); return; }
-    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24,
-        m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-    cd.textContent = "Entries close in " + d + "d " + h + "h " + m + "m " + s + "s";
-  }
-  fetch(API + "/giveaway/status").then(function (r) { return r.json(); })
-    .then(function (s) {
-      closesAt = s.closes_at;
-      if (!s.open && !s.drawn) {
-        cd.textContent = "Giveaway opens soon.";
-        form.querySelector("button").disabled = true;
-      } else if (s.drawn) {
-        cd.textContent = "Winners drawn.";
-        form.style.display = "none";
-      }
-      en.textContent = s.entries ? s.entries + " entered so far" : "";
-      tick(); timer = setInterval(tick, 1000);
-      if (s.drawn) fetch(API + "/giveaway/winners")
-        .then(function (r) { return r.json(); })
-        .then(function (w) {
-          document.getElementById("gw-winners").innerHTML =
-            "<h3 style='margin:0 0 8px'>WINNERS</h3>" + w.winners.map(function (x) {
-              var d = document.createElement("div");
-              d.textContent = x.name + " — " + x.car + (x.rom ? " (" + x.rom + ")" : "");
-              return d.outerHTML;
-            }).join("");
-        });
-    }).catch(function () { cd.textContent = ""; });
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var fd = new FormData(form);
-    var body = { name: fd.get("name"), email: fd.get("email"), phone: fd.get("phone"),
-      car: fd.get("car"), rom: fd.get("rom"), website: fd.get("website") };
-    msg.textContent = "Entering…";
-    fetch(API + "/giveaway/enter", { method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        msg.textContent = j.ok
-          ? "You're in. Watch your email — winners get a claim code."
-          : (j.error || "Entry failed — try again.");
-        if (j.ok) { form.reset(); en.textContent = j.entries + " entered so far"; }
-      })
-      .catch(function () { msg.textContent = "Entry failed — try again."; });
-  });
-})();
-</script>
+
 
 <footer>
   <div class="wrap">
