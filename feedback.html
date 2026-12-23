@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FanToM Nissan/Infiniti — License Holder Feedback</title>
+<style>body{background:#040814;color:#e8f6ff;font-family:system-ui;margin:0;padding:24px}main{max-width:640px;margin:auto}h1{color:#14e0c8}label{display:block;margin:14px 0 6px}input,textarea,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #14e0c8;background:#0a1230;color:#fff}button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:#14e0c8;font-weight:800;font-size:17px}.note{color:#9fc7dd}</style></head>
+<body><main><h1>Tell us what you think of FanToM</h1>
+<p class="note">License holders only. Private — your feedback goes to GhosTecH only, never posted public.</p>
+<form id="f">
+<label>License key</label><textarea name="license_key" required rows="3" placeholder="Paste your FanToM license key"></textarea>
+<label>VIN</label><input name="vin" required maxlength="32">
+<label>Machine code</label><input name="machine_code" required>
+<label>Car</label><input name="car" placeholder="2006 G35x">
+<label>ROM ID</label><input name="rom" placeholder="CM32C">
+<label>Rating</label><select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+<label>Category</label><select name="category"><option>general</option><option>editor</option><option>flash</option><option>dump</option><option>bug</option><option>wish</option></select>
+<label>What do you think?</label><textarea name="text" required rows="7" maxlength="4000"></textarea>
+<label><input type="checkbox" name="contact_ok" style="width:auto"> OK to contact me about this</label>
+<button>Send private feedback</button><p id="msg"></p></form></main>
+<script>
+f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.contact_ok=!!d.contact_ok;d.rating=Number(d.rating);
+const r=await fetch("https://fantom-application.karmastudiosbeatz.workers.dev/feedback",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});
+const j=await r.json().catch(()=>({}));msg.textContent=j.ok?"Received. Thank you — private, license holders only.":(j.error||"Refused");if(j.ok)f.reset();};
+</script></body></html>
