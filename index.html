@@ -768,7 +768,7 @@ const CONFIG = {
 <section id="giveaway" style="max-width:920px;margin:28px auto;padding:28px 30px;text-align:center;background:radial-gradient(680px 260px at 50% 0,rgba(255,176,46,.24),transparent 72%),linear-gradient(180deg,rgba(255,176,46,.10),rgba(55,224,160,.05)),#0e141d;border:2px solid #ffb02e;border-radius:18px;box-shadow:0 18px 50px rgba(255,176,46,.18);color:#e8f0f8;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
   <div style="display:inline-block;background:#ffb02e;color:#1a0e00;font-weight:1000;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;border-radius:999px;padding:6px 16px;margin-bottom:12px">Launch Giveaway</div>
   <h2 style="margin:0 0 8px;font-size:2.2rem;font-weight:1000">5 FREE FanToM LICENSES</h2>
-  <p style="margin:0 auto 6px;max-width:640px;color:#b9c7d6">New launch, five winners. One entry per person. Winners get a FanToM license bonded to their car and computer — same license everybody else pays for.</p>
+  <p style="margin:0 auto 6px;max-width:640px;color:#b9c7d6">New launch, five winners. One entry per person — one per email and one per phone number. Winners get a FanToM license bonded to their car and computer — same license everybody else pays for.</p>
   <p id="gw-countdown" style="font-weight:900;color:#ffb02e;margin:10px 0 2px"></p>
   <p id="gw-entries" style="color:#8fa3b8;margin:0 0 18px"></p>
   <form id="gw-form" style="display:grid;gap:12px;max-width:520px;margin:0 auto;text-align:left">
@@ -777,6 +777,9 @@ const CONFIG = {
         style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
     <label>Email
       <input name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@email.com"
+        style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
+    <label>Phone number
+      <input name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="(555) 555-5555"
         style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border-radius:10px;border:1px solid #24344a;background:#0a0f16;color:#e8f0f8"></label>
     <label>Your car
       <input name="car" required maxlength="120" placeholder="2006 Infiniti G35x"
@@ -835,7 +838,7 @@ const CONFIG = {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var fd = new FormData(form);
-    var body = { name: fd.get("name"), email: fd.get("email"),
+    var body = { name: fd.get("name"), email: fd.get("email"), phone: fd.get("phone"),
       car: fd.get("car"), rom: fd.get("rom"), website: fd.get("website") };
     msg.textContent = "Entering…";
     fetch(API + "/giveaway/enter", { method: "POST",
